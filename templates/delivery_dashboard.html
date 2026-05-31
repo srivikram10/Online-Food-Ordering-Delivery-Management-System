@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Delivery Dashboard</h2>
+    
+    {% if deliveries %}
+    <div class="grid">
+        {% for delivery in deliveries %}
+        <div class="card" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <span style="font-weight: bold; font-size: 1.2rem;">Order #{{ delivery.order_id }}</span>
+                <span class="badge 
+                    {% if delivery.delivery_status == 'assigned' %}badge-pending
+                    {% elif delivery.delivery_status == 'delivered' %}badge-delivered
+                    {% else %}badge-active{% endif %}">
+                    {{ delivery.delivery_status | capitalize }}
+                </span>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Pickup From</h4>
+                <p><strong>{{ delivery.restaurant_name }}</strong></p>
+                <p style="font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> {{ delivery.rest_location }}</p>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Deliver To</h4>
+                <p><strong>{{ delivery.user_name }}</strong></p>
+                <p style="font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> {{ delivery.user_address }}</p>
+                <p style="font-size: 0.9rem;"><i class="fa-solid fa-phone"></i> {{ delivery.phone }}</p>
+            </div>
+            
+            {% if delivery.delivery_status != 'delivered' %}
+            <form action="{{ url_for('update_delivery', delivery_id=delivery.delivery_id) }}" method="POST">
+                <select name="status" class="form-control" style="margin-bottom: 1rem;">
+                    <option value="assigned" {% if delivery.delivery_status == 'assigned' %}selected{% endif %}>Assigned</option>
+                    <option value="picked_up" {% if delivery.delivery_status == 'picked_up' %}selected{% endif %}>Picked Up</option>
+                    <option value="delivered" {% if delivery.delivery_status == 'delivered' %}selected{% endif %}>Delivered</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Update Status</button>
+            </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem;">
+        <i class="fa-solid fa-motorcycle" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+        <h3>No active deliveries</h3>
+        <p style="color: var(--text-light);">You have no orders assigned at the moment.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

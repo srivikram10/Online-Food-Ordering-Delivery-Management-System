@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div style="z-index: 2;">
+        <h1>Discover the best food &amp; drinks</h1>
+        <p>Order food from favourite restaurants near you.</p>
+        <form action="{{ url_for('restaurants_list') }}" method="GET" class="search-bar">
+            <input type="text" name="search" placeholder="Search for restaurant, cuisine or a dish">
+            <button type="submit" class="btn btn-primary" style="border-radius: 50px;">Search</button>
+        </form>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- ═══════════════════════════════════════════
+         POPULAR CATEGORIES (icon circles)
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">Browse by Category</h2>
+    <div class="category-scroll" style="margin-bottom: 4rem;">
+        {% set cats = [
+            ('Main Course', 'fa-bowl-rice',       'Meals',      '#ff6b6b'),
+            ('Snacks',      'fa-cookie-bite',      'Snacks',     '#ffa502'),
+            ('Starter',     'fa-drumstick-bite',   'Starters',   '#ff4757'),
+            ('Dessert',     'fa-ice-cream',        'Desserts',   '#a29bfe'),
+            ('Beverage',    'fa-mug-hot',          'Beverages',  '#00b894'),
+            ('Fast Food',   'fa-burger',           'Fast Food',  '#fd79a8'),
+            ('Biryani',     'fa-bowl-rice',        'Biryani',    '#e17055'),
+            ('Seafood',     'fa-fish',             'Seafood',    '#0984e3'),
+            ('Bread',       'fa-bread-slice',      'Breads',     '#6c5ce7'),
+            ('Soup',        'fa-mug-saucer',       'Soups',      '#00cec9')
+        ] %}
+        {% for cat, icon, label, color in cats %}
+        <a href="{{ url_for('food_search', q=cat) }}" class="cat-chip" style="--chip-color: {{ color }};">
+            <div class="cat-circle">
+                <i class="fa-solid {{ icon }}"></i>
+            </div>
+            <span>{{ label }}</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN DISHES
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">🍛 Main Dishes</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem; margin-top: 0.5rem;">Rice, Biryani, Curries & More</p>
+    <div class="dish-scroll" style="margin-bottom: 3rem;">
+        {% set mains = [
+            ('Biryani',         'https://images.unsplash.com/photo-1563379091339-03246963d25f?w=400&q=80'),
+            ('Meals',           'https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&q=80'),
+            ('Butter Chicken',  'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80'),
+            ('Fried Rice',      'https://images.unsplash.com/photo-1512058556646-c4da40fba323?w=400&q=80'),
+            ('Curd Rice',       'https://images.unsplash.com/photo-1512058556646-c4da40fba323?w=400&q=80'),
+            ('Dosa',            'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'),
+            ('Idly',            'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80'),
+            ('Parotta',         'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'),
+            ('Noodles',         'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80'),
+            ('Fish Curry',      'https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=400&q=80')
+        ] %}
+        {% for name, img in mains %}
+        <a href="{{ url_for('food_search', q=name) }}" class="dish-card">
+            <img src="{{ img }}" alt="{{ name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80'">
+            <div class="dish-label">{{ name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SNACKS
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">🍟 Snacks & Bites</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem; margin-top: 0.5rem;">Murukku, Chips, Bajji, Samosa & More</p>
+    <div class="dish-scroll" style="margin-bottom: 3rem;">
+        {% set snacks = [
+            ('Murukku',        'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'),
+            ('Banana Chips',   'https://images.unsplash.com/photo-1621447504864-d8686e12698c?w=400&q=80'),
+            ('Samosa',         'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'),
+            ('Onion Bajji',    'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'),
+            ('Spring Rolls',   'https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=400&q=80'),
+            ('French Fries',   'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80'),
+            ('Vada',           'https://images.unsplash.com/photo-1606491048802-8342506d6471?w=400&q=80'),
+            ('Mixture',        'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'),
+            ('Sundal',         'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'),
+            ('Biscuits',       'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80')
+        ] %}
+        {% for name, img in snacks %}
+        <a href="{{ url_for('food_search', q=name) }}" class="dish-card">
+            <img src="{{ img }}" alt="{{ name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80'">
+            <div class="dish-label">{{ name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         DESSERTS & SWEETS
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">🍰 Desserts & Sweets</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem; margin-top: 0.5rem;">Cake, Ice Cream, Halwa, Ladoo & More</p>
+    <div class="dish-scroll" style="margin-bottom: 3rem;">
+        {% set desserts = [
+            ('Cake',           'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80'),
+            ('Ice Cream',      'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80'),
+            ('Halwa',          'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80'),
+            ('Mysore Pak',     'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80'),
+            ('Ladoo',          'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80'),
+            ('Cheesecake',     'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80'),
+            ('Belgian Waffle', 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400&q=80'),
+            ('Lava Cake',      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80'),
+            ('Payasam',        'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80'),
+            ('Palkova',        'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80')
+        ] %}
+        {% for name, img in desserts %}
+        <a href="{{ url_for('food_search', q=name) }}" class="dish-card">
+            <img src="{{ img }}" alt="{{ name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80'">
+            <div class="dish-label">{{ name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         BEVERAGES & DRINKS
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">☕ Beverages & Drinks</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem; margin-top: 0.5rem;">Coffee, Tea, Juice, Lassi & More</p>
+    <div class="dish-scroll" style="margin-bottom: 3rem;">
+        {% set drinks = [
+            ('Filter Coffee',    'https://images.unsplash.com/photo-1610878180933-123728745d23?w=400&q=80', 'Beverage'),
+            ('Masala Tea',       'https://images.unsplash.com/photo-1545231027-637d2f6210f8?w=400&q=80', 'Beverage'),
+            ('Mango Lassi',      'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80', 'Beverage'),
+            ('Jigarthanda',      'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80', 'Beverage'),
+            ('Coconut Water',    'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80', 'Beverage'),
+            ('Hot Chocolate',    'https://images.unsplash.com/photo-1542990253-a781e7e85e04?w=400&q=80', 'Beverage'),
+            ('Milkshake',        'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80', 'Beverage'),
+            ('Lemon Juice',      'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80', 'Beverage'),
+            ('Green Tea',        'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80', 'Beverage'),
+            ('Buttermilk',       'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80', 'Beverage')
+        ] %}
+        {% for name, img, cat in drinks %}
+        <a href="{{ url_for('restaurants_list', cuisine=cat) }}" class="dish-card">
+            <img src="{{ img }}" alt="{{ name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80'">
+            <div class="dish-label">{{ name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         FAST FOOD
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">🍔 Fast Food</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem; margin-top: 0.5rem;">Burger, Pizza, Sandwich & More</p>
+    <div class="dish-scroll" style="margin-bottom: 4rem;">
+        {% set fastfood = [
+            ('Burger',           'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80', 'Fast Food'),
+            ('Pizza',            'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80', 'Fast Food'),
+            ('Chicken Burger',   'https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&q=80', 'Fast Food'),
+            ('Veggie Burger',    'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&q=80', 'Fast Food'),
+            ('Pepperoni Pizza',  'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80', 'Fast Food'),
+            ('BBQ Pizza',        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80', 'Fast Food'),
+            ('Garlic Bread',     'https://images.unsplash.com/photo-1619531040576-f9416740661a?w=400&q=80', 'Fast Food'),
+            ('Kung Pao',         'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=400&q=80', 'Fast Food')
+        ] %}
+        {% for name, img, cat in fastfood %}
+        <a href="{{ url_for('restaurants_list', cuisine=cat) }}" class="dish-card">
+            <img src="{{ img }}" alt="{{ name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80'">
+            <div class="dish-label">{{ name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         WHY CHOOSE US
+    ═══════════════════════════════════════════ -->
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="grid" style="margin-bottom: 3rem;">
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <i class="fa-solid fa-bolt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Lightning Fast Delivery</h3>
+            <p style="color: var(--text-light); margin-top: 1rem;">Experience superfast delivery for food delivered fresh &amp; on time.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <i class="fa-solid fa-shield-halved" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Safety First</h3>
+            <p style="color: var(--text-light); margin-top: 1rem;">100% safe &amp; hygienic food delivery partners for your safety.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <i class="fa-solid fa-tags" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Best Offers</h3>
+            <p style="color: var(--text-light); margin-top: 1rem;">Get the best deals and discounts on top restaurants.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

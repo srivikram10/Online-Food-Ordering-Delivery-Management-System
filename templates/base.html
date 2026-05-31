@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomiggy | Online Food Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fa-solid fa-utensils"></i> Zomiggy
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('restaurants_list') }}">Restaurants</a></li>
+            <li><a href="{{ url_for('food_search') }}"><i class="fa-solid fa-magnifying-glass"></i> Search Foods</a></li>
+            {% if 'user_id' in session %}
+                {% if session['role'] == 'user' %}
+                    <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+                    <li><a href="{{ url_for('profile') }}"><i class="fa-solid fa-user"></i> Profile</a></li>
+                {% elif session['role'] == 'admin' %}
+                    <li><a href="{{ url_for('admin_dashboard') }}">Admin Panel</a></li>
+                {% elif session['role'] == 'restaurant' %}
+                    <li><a href="{{ url_for('restaurant_dashboard') }}">Dashboard</a></li>
+                {% elif session['role'] == 'delivery' %}
+                    <li><a href="{{ url_for('delivery_dashboard') }}">Deliveries</a></li>
+                {% endif %}
+            {% endif %}
+        </ul>
+        <div class="nav-buttons">
+            {% if 'user_id' in session %}
+                {% if session['role'] == 'user' %}
+                <a href="{{ url_for('cart') }}" class="btn btn-outline"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn btn-primary">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 1rem;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <script>
+        // Simple script to auto-dismiss alerts after 3 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

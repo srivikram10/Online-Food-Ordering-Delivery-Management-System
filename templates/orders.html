@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Order History</h2>
+    
+    {% if orders %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    {% if session['role'] == 'restaurant' %}
+                    <th>Customer Name</th>
+                    {% else %}
+                    <th>Restaurant</th>
+                    {% endif %}
+                    <th>Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>#{{ order.order_id }}</strong></td>
+                    {% if session['role'] == 'restaurant' %}
+                    <td>{{ order.user_name }}</td>
+                    {% else %}
+                    <td>{{ order.restaurant_name }}</td>
+                    {% endif %}
+                    <td>{{ order.created_at }}</td>
+                    <td>Rs.{{ order.total_amount }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if order.order_status in ['pending', 'preparing'] %}badge-pending
+                            {% elif order.order_status in ['delivered'] %}badge-delivered
+                            {% else %}badge-active{% endif %}">
+                            {{ order.order_status | capitalize }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if session['role'] == 'restaurant' %}
+                            {% if order.order_status != 'delivered' and order.order_status != 'cancelled' %}
+                            <form action="{{ url_for('update_order', order_id=order.order_id) }}" method="POST" style="display: flex; gap: 0.5rem;">
+                                <select name="status" class="form-control" style="padding: 0.4rem; font-size: 0.9rem;">
+                                    <option value="accepted" {% if order.order_status == 'accepted' %}selected{% endif %}>Accept</option>
+                                    <option value="preparing" {% if order.order_status == 'preparing' %}selected{% endif %}>Preparing</option>
+                                    <option value="out_for_delivery" {% if order.order_status == 'out_for_delivery' %}selected{% endif %}>Send to Delivery</option>
+                                    <option value="cancelled">Cancel</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Update</button>
+                            </form>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('track_order', order_id=order.order_id) }}" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                                <i class="fa-solid fa-location-crosshairs"></i> Track
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem;">
+        <i class="fa-solid fa-receipt" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+        <h3>No orders found</h3>
+        <p style="color: var(--text-light);">{% if session['role'] == 'restaurant' %}You haven't received any orders yet.{% else %}You haven't placed any orders yet.{% endif %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

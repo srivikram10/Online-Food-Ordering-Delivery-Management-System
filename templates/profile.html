@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-header">
+        <h1>My Profile</h1>
+        <p>Manage your personal information and delivery addresses</p>
+    </div>
+
+    <div class="profile-layout">
+        <div class="card profile-card">
+            <div class="profile-avatar-section">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-circle"></i>
+                </div>
+                <div class="profile-title">
+                    <h2>{{ user.name }}</h2>
+                    <span class="role-badge">{{ user.role | capitalize }}</span>
+                    <p>{{ user.email }}</p>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <form method="POST" action="{{ url_for('profile') }}" class="profile-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Full Name</label>
+                        <input type="text" name="name" class="form-control" value="{{ user.name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" class="form-control" value="{{ user.email }}" readonly style="background: #f8f9fa; cursor: not-allowed;">
+                        <small style="color: var(--text-light);">Email cannot be changed</small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+                        <input type="text" name="phone" class="form-control" value="{{ user.phone or '' }}" placeholder="Enter phone number">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+                    <textarea name="address" class="form-control" rows="3" placeholder="Enter your full delivery address">{{ user.address or '' }}</textarea>
+                </div>
+                
+                <div class="profile-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="profile-sidebar">
+            <div class="card stat-card">
+                <div class="stat-item">
+                    <div class="stat-icon" style="background: rgba(255, 71, 87, 0.1); color: var(--primary-color);">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div class="stat-info">
+                        <strong>My Orders</strong>
+                        <p><a href="{{ url_for('orders') }}" style="color: var(--primary-color); text-decoration: none;">View history</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card security-card">
+                <h3><i class="fa-solid fa-shield-halved"></i> Security</h3>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem;">Keep your account secure by using a strong password.</p>
+                <button class="btn btn-outline" style="width: 100%;" onclick="alert('Password reset link sent to your email!')">
+                    Change Password
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-header { margin-bottom: 2rem; }
+.profile-header h1 { font-size: 2.2rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+.profile-header p { color: var(--text-light); }
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 992px) {
+    .profile-layout { grid-template-columns: 1fr; }
+}
+
+.profile-card { padding: 2.5rem; }
+
+.profile-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.avatar {
+    font-size: 5rem;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.profile-title h2 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+.role-badge {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.divider { height: 1px; background: #eee; margin: 2rem 0; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.stat-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+.stat-item { display: flex; align-items: center; gap: 1rem; }
+.stat-icon {
+    width: 45px; height: 45px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+
+.security-card { padding: 1.5rem; }
+.security-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+</style>
+{% endblock %}

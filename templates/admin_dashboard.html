@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Admin Dashboard</h2>
+    
+    <div class="grid" style="margin-bottom: 3rem;">
+        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);">
+            <div style="background: rgba(255,255,255,0.3); padding: 1rem; border-radius: 50%;">
+                <i class="fa-solid fa-users" style="font-size: 2rem; color: #fff;"></i>
+            </div>
+            <div>
+                <h3 style="color: #fff; margin-bottom: 0.5rem;">Total Users</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #fff;">{{ users_count }}</p>
+            </div>
+        </div>
+        
+        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem; background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+            <div style="background: rgba(255,255,255,0.3); padding: 1rem; border-radius: 50%;">
+                <i class="fa-solid fa-store" style="font-size: 2rem; color: #fff;"></i>
+            </div>
+            <div>
+                <h3 style="color: #fff; margin-bottom: 0.5rem;">Restaurants</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #fff;">{{ restaurants_count }}</p>
+            </div>
+        </div>
+        
+        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem; background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+            <div style="background: rgba(255,255,255,0.3); padding: 1rem; border-radius: 50%;">
+                <i class="fa-solid fa-receipt" style="font-size: 2rem; color: #fff;"></i>
+            </div>
+            <div>
+                <h3 style="color: #fff; margin-bottom: 0.5rem;">Total Orders</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #fff;">{{ orders_count }}</p>
+            </div>
+        </div>
+        
+        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem; background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%);">
+            <div style="background: rgba(255,255,255,0.3); padding: 1rem; border-radius: 50%;">
+                <i class="fa-solid fa-indian-rupee-sign" style="font-size: 2rem; color: #fff;"></i>
+            </div>
+            <div>
+                <h3 style="color: #fff; margin-bottom: 0.5rem;">Revenue</h3>
+                <p style="font-size: 2rem; font-weight: bold; color: #fff;">Rs.{{ revenue }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" style="padding: 2rem;">
+        <h3>System Overview</h3>
+        <p style="color: var(--text-light); margin-top: 1rem;">Admin analytics and control panel.</p>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary"><i class="fa-solid fa-user-gear"></i> Manage Users</button>
+            <button class="btn btn-outline"><i class="fa-solid fa-shop-lock"></i> Manage Restaurants</button>
+            <button class="btn btn-outline"><i class="fa-solid fa-file-invoice"></i> Reports</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

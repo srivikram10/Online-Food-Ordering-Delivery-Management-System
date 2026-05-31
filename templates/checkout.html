@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="form-container" style="max-width: 600px;">
+        <h2 class="section-title" style="margin-bottom: 2rem; display: block; text-align: center;">Checkout</h2>
+        <form method="POST" action="{{ url_for('checkout') }}">
+            
+            <div style="margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem;"><i class="fa-solid fa-location-dot"></i> Delivery Address</h4>
+                <div class="form-group">
+                    <textarea class="form-control" rows="3" required>{{ session['address'] if 'address' in session else '123 Main St, City, Country' }}</textarea>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem;"><i class="fa-solid fa-credit-card"></i> Payment Method</h4>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <label style="flex: 1; border: 1px solid var(--primary-color); padding: 1rem; border-radius: 8px; text-align: center; cursor: pointer; background: rgba(255, 71, 87, 0.05);">
+                        <input type="radio" name="payment" value="card" checked style="display: none;">
+                        <i class="fa-brands fa-cc-visa" style="font-size: 2rem; color: #1a1f71; display: block; margin-bottom: 0.5rem;"></i>
+                        Credit/Debit Card
+                    </label>
+                    <label style="flex: 1; border: 1px solid #dfe4ea; padding: 1rem; border-radius: 8px; text-align: center; cursor: pointer;">
+                        <input type="radio" name="payment" value="cod" style="display: none;">
+                        <i class="fa-solid fa-money-bill-wave" style="font-size: 2rem; color: var(--success); display: block; margin-bottom: 0.5rem;"></i>
+                        Cash on Delivery
+                    </label>
+                </div>
+            </div>
+
+            <!-- Fake card details -->
+            <div id="card-details">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" class="form-control" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Expiry Date</label>
+                        <input type="text" class="form-control" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="text" class="form-control" placeholder="123" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; font-size: 1.1rem; padding: 1rem;">Pay & Place Order</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const radios = document.querySelectorAll('input[name="payment"]');
+    const cardDetails = document.getElementById('card-details');
+    const labels = document.querySelectorAll('label[style*="flex: 1"]');
+
+    radios.forEach((radio, index) => {
+        radio.addEventListener('change', (e) => {
+            labels.forEach(l => {
+                l.style.borderColor = '#dfe4ea';
+                l.style.background = 'transparent';
+            });
+            
+            e.target.parentElement.style.borderColor = 'var(--primary-color)';
+            e.target.parentElement.style.background = 'rgba(255, 71, 87, 0.05)';
+            
+            if (e.target.value === 'cod') {
+                cardDetails.style.display = 'none';
+                cardDetails.querySelectorAll('input').forEach(i => i.removeAttribute('required'));
+            } else {
+                cardDetails.style.display = 'block';
+                cardDetails.querySelectorAll('input').forEach(i => i.setAttribute('required', 'true'));
+            }
+        });
+    });
+</script>
+{% endblock %}

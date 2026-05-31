@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    {% if not restaurant %}
+    <div class="form-container">
+        <h2 class="section-title" style="margin-bottom: 2rem; display: block; text-align: center;">Set Up Restaurant</h2>
+        <form method="POST" action="{{ url_for('restaurant_setup') }}">
+            <div class="form-group">
+                <label>Restaurant Name</label>
+                <input type="text" name="restaurant_name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Location / Address</label>
+                <input type="text" name="location" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Restaurant</button>
+        </form>
+    </div>
+    {% else %}
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h2 class="section-title" style="margin-bottom: 0;">{{ restaurant.restaurant_name }} Dashboard</h2>
+            <p style="color: var(--text-light);"><i class="fa-solid fa-location-dot"></i> {{ restaurant.location }}</p>
+        </div>
+        <a href="{{ url_for('orders') }}" class="btn btn-primary">Manage Orders</a>
+    </div>
+
+    <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;">Add New Food Item</h3>
+        <form method="POST" action="{{ url_for('add_food') }}" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+            <input type="hidden" name="restaurant_id" value="{{ restaurant.restaurant_id }}">
+            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+                <label>Food Name</label>
+                <input type="text" name="food_name" class="form-control" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                <label>Category</label>
+                <select name="category" class="form-control" required>
+                    <option value="Main Course">Main Course</option>
+                    <option value="Starter">Starter</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Beverage">Beverage</option>
+                    <option value="Fast Food">Fast Food</option>
+                    <option value="Snacks">Snacks</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 100px;">
+                <label>Price (Rs.)</label>
+                <input type="number" step="0.01" name="price" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="height: 45px;">Add Item</button>
+        </form>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;">Current Menu</h3>
+    {% if foods %}
+    <div class="grid">
+        {% for food in foods %}
+        <div class="card" style="display: flex; align-items: center; padding: 1rem; gap: 1.5rem; position: relative;">
+            <div style="position: relative;">
+                <img src="{{ food.image }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 12px; {% if not food.is_available %}filter: grayscale(1); opacity: 0.6;{% endif %}">
+                {% if not food.is_available %}
+                <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--danger); color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: bold; white-space: nowrap;">UNAVAILABLE</span>
+                {% endif %}
+            </div>
+            
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <h4 style="margin: 0;">{{ food.food_name }}</h4>
+                    <span class="badge {% if food.is_available %}badge-active{% else %}badge-pending{% endif %}" style="font-size: 0.7rem;">
+                        {{ 'In Stock' if food.is_available else 'Out of Stock' }}
+                    </span>
+                </div>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.2rem;">{{ food.category }}</p>
+                <div style="font-weight: bold; font-size: 1.1rem; color: var(--primary-color); margin-top: 0.5rem;">
+                    Rs.{{ food.price }}
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{{ url_for('toggle_availability', food_id=food.food_id) }}" class="btn {% if food.is_available %}btn-outline{% else %}btn-primary{% endif %}" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; min-width: 120px;">
+                    <i class="fa-solid fa-power-off"></i> {{ 'Mark Out' if food.is_available else 'Mark In' }}
+                </a>
+                <a href="{{ url_for('delete_food', food_id=food.food_id) }}" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: #ddd; color: #991b1b;" onclick="return confirm('Delete this item?')">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="color: var(--text-light);">No items added yet.</p>
+    {% endif %}
+    
+    {% endif %}
+</div>
+{% endblock %}

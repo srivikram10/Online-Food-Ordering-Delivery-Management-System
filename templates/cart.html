@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Your Cart</h2>
+    
+    {% if cart_items %}
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 2; min-width: 300px;">
+            <div class="card" style="padding: 1.5rem;">
+                <table style="box-shadow: none; margin-top: 0;">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td style="display: flex; align-items: center; gap: 1rem;">
+                                <img src="{{ item.image }}" alt="{{ item.food_name }}" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                                <span>{{ item.food_name }}</span>
+                            </td>
+                            <td>Rs.{{ item.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td style="font-weight: bold;">Rs.{{ item.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div style="flex: 1; min-width: 300px;">
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">Bill Details</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span>Item Total</span>
+                    <span>Rs.{{ total }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span>Delivery Fee</span>
+                    <span>Rs.30</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; border-top: 1px solid #eee; padding-top: 1rem; font-weight: bold; font-size: 1.2rem;">
+                    <span>To Pay</span>
+                    <span>Rs.{{ total + 30 }}</span>
+                </div>
+                <a href="{{ url_for('checkout') }}" class="btn btn-primary" style="width: 100%;">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem;">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 4rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+        <h3>Your cart is empty</h3>
+        <p style="color: var(--text-light); margin-bottom: 2rem;">Looks like you haven't added anything to your cart yet.</p>
+        <a href="{{ url_for('restaurants_list') }}" class="btn btn-primary">Browse Restaurants</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
