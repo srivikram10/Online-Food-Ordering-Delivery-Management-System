@@ -1,7 +1,7 @@
 import mysql.connector
 from werkzeug.security import generate_password_hash
 
-DB = dict(host='localhost', database='food_delivery', user='root', password='Srivikram@10')
+DB = dict(host='localhost', database='food_delivery', user='root', password='Your_Password')
 
 IMG = {
     'biryani':  'https://images.unsplash.com/photo-1563379091339-03246963d25f?w=400&q=80',
